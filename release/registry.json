@@ -18,6 +18,15 @@
       "commit_message": "v2: thêm tiêu chí P1/P2/P3 + luật escalate + định nghĩa category và ví dụ (CP2: priority_acc 50%, escalate_acc 70%)",
       "created_at": "2026-12-12T08:52:54+00:00",
       "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:264128b0c1eea9ed",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T09:12:42+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T08:56:37+00:00",
       "reason": "gate PASS (rel-a13ceb1a69)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T09:13:11+00:00",
+      "reason": "override emergency-promotion-v1: Sales yêu cầu phát hành hotfix Order API v2 ngay trong tối 12/12 dù gate FAIL; chấp nhận rủi ro, theo dõi production và rollback nếu regression (INC-2612)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T09:13:32+00:00",
+      "reason": "rollback: v3-hotfix gây regression: lookup_order lỗi 400 (orderId thay vì order_id) trên 100% ticket cần tra cứu, priority_acc 95%->60%, p95 1177->2197ms (INC-2612)"
     }
   ]
 }

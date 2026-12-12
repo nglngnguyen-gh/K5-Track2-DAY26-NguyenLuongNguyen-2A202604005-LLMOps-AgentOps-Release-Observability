@@ -1,0 +1,4 @@
+$ python src/run.py rollback --to-version 2 --reason "..." --ticket INC-2612
+Đã rollback: production -> v2 (release rel-ac417390f7)
+exit=0
+# Theo audit: override-promoted 09:13:12Z -> rolled-back 09:13:33Z (21 s, gồm cả eval production ở giữa); bản thân lệnh rollback chỉ dời nhãn trong registry, không eval/deploy.

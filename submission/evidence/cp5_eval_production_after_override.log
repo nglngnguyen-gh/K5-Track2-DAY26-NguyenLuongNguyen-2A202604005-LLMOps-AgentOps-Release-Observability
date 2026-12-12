@@ -1,0 +1,5 @@
+$ python src/run.py eval --label production   (quan sát production sau override)
+v3-hotfix.yaml [sha256:264128b0c1eea9ed] dataset ds-468a2bc20b
+  n=20 (chấm 20, coverage 100.0%) | score 81.7% [cat 90.0%, pri 60.0%, esc 95.0%] | json_valid 100.0% | tool_err 100.0% | p95 2197 ms | cost/item $0.000103
+  report: D:\Work\VinAI\Day 26\Lab\K5-Track2-DAY26-NguyenLuongNguyen-2A202604005-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v3-hotfix-264128b0.json
+exit=0
