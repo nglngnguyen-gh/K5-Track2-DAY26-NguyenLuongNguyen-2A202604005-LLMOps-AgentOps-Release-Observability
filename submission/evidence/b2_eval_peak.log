@@ -1,0 +1,5 @@
+$ python src/run.py eval --label production --dataset peak
+v2.yaml [sha256:4bff6e65b871834f] dataset ds-9baac52572
+  n=20 (chấm 20, coverage 100.0%) | score 78.3% [cat 70.0%, pri 85.0%, esc 80.0%] | json_valid 90.0% | tool_err 0.0% | p95 1184 ms | cost/item $0.000103
+  report: D:\Work\VinAI\Day 26\Lab\K5-Track2-DAY26-NguyenLuongNguyen-2A202604005-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v2-4bff6e65.json
+exit=0
