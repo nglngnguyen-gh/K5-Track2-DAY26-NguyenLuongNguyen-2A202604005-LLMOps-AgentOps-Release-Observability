@@ -1,0 +1,43 @@
+gate	Test công khai	﻿2026-12-12T08:59:33.6882254Z ##[group]Run pytest -q
+^[[36;1mpytest -q^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+.........                                                                [100%]
+9 passed in 0.03s
+gate	Eval gate cho các bundle trong PR	﻿2026-12-12T08:59:34.3537237Z ##[group]Run if [ -n "$INPUT_CANDIDATE" ]; then
+^[[36;1mif [ -n "$INPUT_CANDIDATE" ]; then^[[0m
+^[[36;1m  files="$INPUT_CANDIDATE"^[[0m
+^[[36;1melse^[[0m
+^[[36;1m  files=$(git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" -- 'release/bundles/*.yaml')^[[0m
+^[[36;1mfi^[[0m
+^[[36;1mif [ -z "$files" ]; then echo "PR không thêm/sửa bundle nào -> bỏ qua gate"; exit 0; fi^[[0m
+^[[36;1mstatus=0^[[0m
+--
+^[[36;1m  python src/run.py ci --candidate "$f" || status=$?^[[0m
+^[[36;1m  echo "::endgroup::"^[[0m
+^[[36;1mdone^[[0m
+^[[36;1m# exit 1 = FAIL, 2 = INCONCLUSIVE: cả hai đều chặn merge^[[0m
+^[[36;1mexit $status^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+  INPUT_CANDIDATE: 
+  BASE_REF: main
+##[endgroup]
+##[group]gate release/bundles/v2.yaml
+baseline  v1 sha256:417e8368e80dc27a
+  n=20 (chấm 20, coverage 100.0%) | score 68.3% [cat 85.0%, pri 50.0%, esc 70.0%] | json_valid 100.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+candidate v2.yaml sha256:4bff6e65b871834f
+  n=20 (chấm 20, coverage 100.0%) | score 93.3% [cat 90.0%, pri 95.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1177 ms | cost/item $0.000103
