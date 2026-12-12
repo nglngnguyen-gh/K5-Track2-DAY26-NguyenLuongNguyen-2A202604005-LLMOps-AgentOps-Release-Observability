@@ -1,0 +1,19 @@
+$ python src/part1_adk_tracing.py   (2026-12-12)
+Langfuse client is authenticated and ready!
+
+=== Part 1: Google ADK + Langfuse ===
+
+--- Example 1: Hello world agent with a tool call ---
+Hello Langfuse 👋
+
+--- Example 2: Named and filterable traces ---
+Hello Langfuse 👋
+
+--- Example 3: Multi-agent pipeline with Workflow ---
+[researcher] * Langfuse is an open-source LLM engineering platform that provides tracing, prompt management, and evaluation tools for building AI applications.
+* It integrates seamlessly with popular frameworks like LangChain, LlamaIndex, and the OpenAI SDK to help developers monitor model performance, latency, and costs.
+[writer] Langfuse is a developer-friendly, open-source platform that seamlessly integrates with popular tools like LangChain, LlamaIndex, and the OpenAI SDK to help you easily trace, evaluate, and monitor the performance, latency, and costs of your AI applications.
+
+--- Example 4: Score traces with user feedback ---
+Hello Langfuse 👋
+Scored trace_id: 3cfdbd7d52fae66d951a3beabed2c3f1
